@@ -26,9 +26,7 @@ class Agent:
         self.agent_decisions: List[Dict] = []
         self.fixes_applied: List[Dict] = []
 
-    # ─────────────────────────────────────────────────────────────────────────
     # Logging
-    # ─────────────────────────────────────────────────────────────────────────
 
     def _log(self, message: str, level: str = "info"):
         entry = {"level": level, "message": message}
@@ -36,9 +34,7 @@ class Agent:
         prefix = {"info": "ℹ", "success": "✅", "warn": "⚠", "error": "❌"}.get(level, "•")
         print(f"  {prefix} {message}")
 
-    # ─────────────────────────────────────────────────────────────────────────
     # PHASE 1 — Syntax Error Fixing (runs before AST scan)
-    # ─────────────────────────────────────────────────────────────────────────
 
     def _has_syntax_error(self, code: str):
         """Returns SyntaxError if code has one, else None."""
@@ -89,7 +85,7 @@ Your task:
             self._log(f"Gemini syntax fix failed: {e}", "error")
             return code  # return original if Gemini fails
 
-    def fix_syntax_loop(self, code: str, max_attempts: int = 5) -> str:
+    def  fix_syntax_loop(self, code: str, max_attempts: int = 5) -> str:
         """
         Loop: check syntax → ask Gemini to fix → repeat until clean or max_attempts.
         Returns syntactically valid code (or best attempt).
@@ -127,9 +123,7 @@ Your task:
 
         return current_code
 
-    # ─────────────────────────────────────────────────────────────────────────
     # PHASE 2 — Vulnerability Scanning & Fixing
-    # ─────────────────────────────────────────────────────────────────────────
 
     def _scan(self, code: str) -> List[Dict]:
         """Run vulnerability detector and return reports."""
@@ -276,9 +270,7 @@ Respond ONLY with valid JSON, no markdown, no backticks:
 
         return '\n'.join(lines)
 
-    # ─────────────────────────────────────────────────────────────────────────
     # Main healing loop
-    # ─────────────────────────────────────────────────────────────────────────
 
     def agentic_healing_loop(self, code: str, max_iterations: int = 5) -> Dict[str, Any]:
         """
@@ -294,23 +286,19 @@ Respond ONLY with valid JSON, no markdown, no backticks:
         original_code = code
         fully_healed  = False
 
-        # ══════════════════════════════════════════════════════════════════════
         # PHASE 1: Fix syntax errors
-        # ══════════════════════════════════════════════════════════════════════
         syntax_error = self._has_syntax_error(code)
         if syntax_error:
             self._log("═══ PHASE 1: Syntax Error Repair ═══", "info")
             self._log(f"Detected syntax error → line {syntax_error.lineno}: {syntax_error.msg}", "warn")
             code = self.fix_syntax_loop(code, max_attempts=max_iterations)
         else:
-            self._log("═══ PHASE 1: Syntax Check — No errors found ✅ ═══", "success")
+            self._log("═══ PHASE 1: Syntax Check — No errors found  ═══", "success")
 
         current_code = code
         iteration    = 0
 
-        # ══════════════════════════════════════════════════════════════════════
         # PHASE 2: Fix security vulnerabilities
-        # ══════════════════════════════════════════════════════════════════════
         self._log("═══ PHASE 2: Security Vulnerability Repair ═══", "info")
 
         while iteration < max_iterations:

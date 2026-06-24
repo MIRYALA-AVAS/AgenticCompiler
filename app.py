@@ -11,9 +11,7 @@ from agent import Agent
 
 app = Flask(__name__)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# HTML TEMPLATE
-# ─────────────────────────────────────────────────────────────────────────────
+#inline HTML
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en">
@@ -732,7 +730,7 @@ print(result)
 
       // Summary log
       if (data.fully_healed) {
-        addLog(`✅ Fully healed in ${data.iterations} iteration(s). All checks passed.`, 'success');
+        addLog(` Fully healed in ${data.iterations} iteration(s). All checks passed.`, 'success');
       } else {
         addLog(`⚠ Healing complete with ${vulnsRemaining} issue(s) remaining after ${data.iterations} iteration(s).`, 'warn');
       }
@@ -787,9 +785,7 @@ print(result)
 </html>
 """
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Routes
-# ─────────────────────────────────────────────────────────────────────────────
+#Routes
 
 @app.route('/')
 def index():
@@ -819,8 +815,6 @@ def compile_code():
         print(tb)
         return jsonify({'error': str(e), 'traceback': tb}), 500
 
-
-# ─────────────────────────────────────────────────────────────────────────────
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5001))

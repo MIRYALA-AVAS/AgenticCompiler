@@ -137,16 +137,10 @@ venv\Scripts\activate
 
 ---
 
-### 4️⃣ Install Dependencies
-
+### 4️⃣ Intall dependencies & Set Gemini API Key 🔑
 ```bash
-pip install -r requirements.txt
+pip install google-genai flask 
 ```
-
----
-
-### 5️⃣ Set Gemini API Key 🔑
-
 ```bash
 export GEMINI_API_KEY="your api key"
 ```
@@ -155,7 +149,7 @@ export GEMINI_API_KEY="your api key"
 
 ---
 
-### 6️⃣ Run the Application 🚀
+### 5️⃣ Run the Application 🚀
 
 ```bash
 python app.py
@@ -163,12 +157,12 @@ python app.py
 
 ---
 
-### 7️⃣ Open in Browser 🌐
+### 6️⃣ Open in Browser 🌐
 
 Go to:
 
 ```
-http://127.0.0.1:5000
+http://127.0.0.1:5001
 ```
 
 ---
